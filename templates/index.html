@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask Lee Kuan Yew — Speeches, Memoirs & Counsel</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214' stroke='%23C9A86A' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C9A86A' font-family='Georgia, serif' font-weight='bold' font-size='22' letter-spacing='1'%3ELKY%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-charcoal: #111214;
+      --bg-sidebar: #0D0E10;
+      --bg-surface: #17181C;
+      --bg-elevated: #1E2026;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-brass: rgba(201, 168, 106, 0.48);
+      --brass: #C9A86A;
+      --brass-soft: rgba(201, 168, 106, 0.13);
+      --ivory: #F3F1ED;
+      --stone: #9CA3AF;
+      --danger: #E06C75;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-charcoal);
+      background-image: radial-gradient(circle at 50% 0%, rgba(201, 168, 106, 0.055), transparent 55%);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Custom Slim Dark Scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(201, 168, 106, 0.45); }
+
+    /* ============================================================
+       1. LEFT HOVER-EXPANDABLE SIDEBAR
+       ============================================================ */
+    .sidebar {
+      width: 72px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      transition: width 0.32s var(--ease-out-expo);
+      overflow: hidden;
+      flex-shrink: 0;
+      z-index: 50;
+    }
+    .sidebar:hover {
+      width: 268px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-crest {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-brass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      color: var(--brass);
+      transition: box-shadow 0.25s ease;
+    }
+    .sidebar:hover .brand-crest {
+      box-shadow: 0 0 18px rgba(201, 168, 106, 0.16);
+    }
+    .brand-meta {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-out-expo);
+    }
+    .sidebar:hover .brand-meta {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+    .brand-sub {
+      font-size: 0.71rem;
+      color: var(--brass);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-btn {
+      width: 100%;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 0 11px;
+      margin-bottom: 5px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #B4BAC5;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition:
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease,
+        transform 0.24s var(--ease-out-expo);
+    }
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      stroke: currentColor;
+      transition: transform 0.24s var(--ease-out-expo), stroke 0.22s ease;
+    }
+    .nav-btn span {
+      opacity: 0;
+      transform: translateX(-6px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.2s ease, transform 0.26s var(--ease-out-expo);
+    }
+    .sidebar:hover .nav-btn span {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .nav-btn:hover {
+      background-color: var(--bg-surface);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+      transform: translateX(2px);
+    }
+    .nav-btn:hover svg {
+      stroke: var(--brass);
+      transform: scale(1.06);
+    }
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+    .nav-btn.active {
+      background-color: var(--brass-soft);
+      border-color: var(--border-brass);
+      color: var(--ivory);
+    }
+    .nav-btn.active svg {
+      stroke: var(--brass);
+    }
+
+    /* Dedicated + New Dialogue Action Button */
+    .new-dialogue-btn {
+      margin-top: 4px;
+      background-color: rgba(201, 168, 106, 0.08);
+      border: 1px solid rgba(201, 168, 106, 0.32);
+      color: var(--brass);
+      font-weight: 500;
+    }
+    .new-dialogue-btn svg { stroke: var(--brass); }
+    .new-dialogue-btn:hover {
+      background-color: rgba(201, 168, 106, 0.18);
+      border-color: var(--brass);
+      color: var(--ivory);
+    }
+
+    .sb-divider {
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 12px 0;
+      flex-shrink: 0;
+    }
+
+    .sb-sessions-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 6px 10px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sidebar:hover .sb-sessions-header {
+      opacity: 1;
+    }
+    .sb-label {
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #6B7280;
+    }
+    .clear-all-btn {
+      background: transparent;
+      border: none;
+      color: #9CA3AF;
+      font-size: 0.7rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .clear-all-btn:hover {
+      color: var(--danger);
+      background-color: rgba(224, 108, 117, 0.12);
+    }
+
+    .session-search-wrap {
+      padding: 0 4px 10px 4px;
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+      transition: opacity 0.2s ease, height 0.2s ease;
+      flex-shrink: 0;
+    }
+    .sidebar:hover .session-search-wrap {
+      opacity: 1;
+      height: 42px;
+    }
+    .session-search-input {
+      width: 100%;
+      height: 32px;
+      background-color: #15161A;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      padding: 0 10px;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.77rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .session-search-input:focus {
+      border-color: var(--border-brass);
+    }
+
+    .session-list {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 2px;
+    }
+
+    .session-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+      border: 1px solid transparent;
+      transition: all 0.22s var(--ease-out-expo), opacity 0.25s ease, transform 0.25s ease;
+    }
+    .session-item.removing {
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+    .session-item:hover {
+      background-color: var(--bg-surface);
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+    .session-item.active {
+      background-color: var(--brass-soft);
+      border-color: var(--border-brass);
+    }
+    .session-open-btn {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 28px 0 11px;
+      background: transparent;
+      border: none;
+      color: #C4C9D4;
+      font-family: inherit;
+      font-size: 0.81rem;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+      text-align: left;
+    }
+    .session-item.active .session-open-btn {
+      color: var(--ivory);
+    }
+    .session-open-btn svg {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      stroke: currentColor;
+    }
+    .session-item.active .session-open-btn svg {
+      stroke: var(--brass);
+    }
+    .session-title-text {
+      opacity: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .sidebar:hover .session-title-text {
+      opacity: 1;
+    }
+    .session-del-btn {
+      position: absolute;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+      color: #8B929E;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .sidebar:hover .session-item:hover .session-del-btn {
+      display: flex;
+    }
+    .session-del-btn:hover {
+      color: var(--danger);
+      background-color: rgba(224, 108, 117, 0.14);
+    }
+
+    /* ============================================================
+       2. MAIN WORKSPACE & TOP BAR
+       ============================================================ */
+    .main-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .topbar {
+      height: 62px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      flex-shrink: 0;
+    }
+
+    .corpus-status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.78rem;
+      color: var(--stone);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--brass);
+      box-shadow: 0 0 8px rgba(201, 168, 106, 0.6);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .pill-trigger {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out-expo);
+    }
+    .pill-trigger:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-brass);
+      transform: translateY(-1px);
+    }
+    .pill-trigger:active {
+      transform: scale(0.96);
+    }
+
+    .popover-drawer {
+      position: absolute;
+      top: 46px;
+      right: 0;
+      width: 315px;
+      background-color: #16171B;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: none;
+      z-index: 100;
+      animation: fadeSlideDown 0.2s var(--ease-out-expo);
+    }
+    .popover-drawer.open { display: block; }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 12px;
+    }
+    .field-group { margin-bottom: 13px; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #D1D5DB;
+      margin-bottom: 6px;
+    }
+    select.editorial-select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background-color: #1E2026;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.81rem;
+      cursor: pointer;
+      outline: none;
+    }
+    select.editorial-select:hover, select.editorial-select:focus {
+      border-color: var(--border-brass);
+    }
+    input[type="range"].brass-slider {
+      width: 100%;
+      accent-color: var(--brass);
+      cursor: pointer;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--stone);
+      padding: 5px 0;
+    }
+    .metric-row strong { color: var(--ivory); font-weight: 600; }
+
+    /* ============================================================
+       3. READING & DIALOGUE VIEWPORT
+       ============================================================ */
+    .viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-behavior: smooth;
+    }
+    .container-narrow {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .welcome-wrap {
+      margin-top: 3vh;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .welcome-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 10px;
+    }
+    .welcome-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.65rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+      margin-bottom: 12px;
+    }
+    .welcome-sub {
+      font-size: 0.92rem;
+      color: var(--stone);
+      line-height: 1.65;
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+    }
+
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      text-align: left;
+    }
+    .starter-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition:
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        transform 0.26s var(--ease-out-expo),
+        box-shadow 0.26s ease;
+    }
+    .starter-card:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-brass);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .starter-card:active { transform: scale(0.985); }
+    .starter-tag {
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .starter-text {
+      font-size: 0.88rem;
+      color: #E5E7EB;
+      line-height: 1.55;
+    }
+
+    /* Message Cards & Actions */
+    .msg-card {
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      animation: fadeSlideDown 0.24s var(--ease-out-expo);
+    }
+    .msg-card.user {
+      background-color: #141518;
+      border-color: rgba(201, 168, 106, 0.2);
+    }
+    .msg-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .msg-header {
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .msg-card.user .msg-header { color: var(--stone); }
+
+    .msg-meta-top {
+      font-size: 0.73rem;
+      color: var(--stone);
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .msg-body {
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: #ECEAE4;
+    }
+    .msg-body p { margin-bottom: 12px; }
+    .msg-body p:last-child { margin-bottom: 0; }
+    .msg-body blockquote {
+      border-left: 2px solid var(--brass);
+      background: rgba(201, 168, 106, 0.06);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ivory);
+      margin: 12px 0;
+    }
+
+    /* Inline Edit Box */
+    .edit-textarea {
+      width: 100%;
+      background-color: #1C1E24;
+      border: 1px solid var(--border-brass);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      resize: vertical;
+      min-height: 76px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .inline-btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    /* Action Pills (Edit, Copy, Regenerate, Retry) */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .ghost-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #B4BAC5;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out-expo);
+    }
+    .ghost-btn:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-brass);
+      color: var(--ivory);
+    }
+    .ghost-btn:active { transform: scale(0.96); }
+    .ghost-btn.copied {
+      border-color: var(--brass);
+      color: var(--brass);
+      background-color: var(--brass-soft);
+    }
+    .brass-solid-btn {
+      height: 30px;
+      padding: 0 13px;
+      border-radius: 8px;
+      background-color: var(--brass);
+      border: 1px solid var(--brass);
+      color: #111214;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .brass-solid-btn:hover { filter: brightness(1.08); }
+    .brass-solid-btn:active { transform: scale(0.96); }
+
+    /* Archival Citations Accordion */
+    details.citations-box {
+      margin-top: 12px;
+      background-color: #131417;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    details.citations-box summary {
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--brass);
+      cursor: pointer;
+      user-select: none;
+    }
+    .citation-item {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.82rem;
+      color: #D1D5DB;
+      line-height: 1.55;
+    }
+
+    /* Error Banner */
+    .error-banner {
+      background-color: rgba(224, 108, 117, 0.08);
+      border: 1px solid rgba(224, 108, 117, 0.35);
+      border-radius: 10px;
+      padding: 12px 15px;
+      color: #F3D4D7;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Eval Summary Grid & Interactive Archive Cards */
+    .eval-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .eval-kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .eval-kpi-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--stone);
+      margin-bottom: 6px;
+    }
+    .eval-kpi-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--brass);
+    }
+
+    details.archive-doc-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease;
+    }
+    details.archive-doc-card:hover { border-color: var(--border-brass); }
+    details.archive-doc-card summary {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--ivory);
+      list-style: none;
+    }
+    .archive-chunk {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background-color: #131417;
+      border-radius: 8px;
+      border-left: 2px solid var(--brass);
+      font-size: 0.82rem;
+      color: #D1D5DB;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       4. COMPOSER DOCK, STOP GENERATING & SCROLL-TO-BOTTOM BUTTON
+       ============================================================ */
+    .scroll-down-btn {
+      position: absolute;
+      bottom: 92px;
+      right: 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-brass);
+      color: var(--brass);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+    .scroll-down-btn.visible { display: flex; }
+    .scroll-down-btn:hover { transform: translateY(-2px); }
+
+    .composer-dock {
+      padding: 12px 32px 20px 32px;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .composer-box {
+      width: 100%;
+      max-width: 820px;
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 8px 10px 8px 18px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .composer-box:focus-within {
+      border-color: var(--border-brass);
+      box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.08);
+    }
+    .composer-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      resize: none;
+      max-height: 136px;
+      padding: 5px 0;
+    }
+    .composer-input::placeholder { color: #6B7280; }
+
+    .send-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background-color: var(--brass-soft);
+      border: 1px solid var(--border-brass);
+      color: var(--brass);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out-expo);
+    }
+    .send-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .send-btn:not(:disabled):hover {
+      background-color: var(--brass);
+      color: #111214;
+    }
+    .send-btn.stop-mode {
+      background-color: rgba(224, 108, 117, 0.14);
+      border-color: rgba(224, 108, 117, 0.5);
+      color: var(--danger);
+      padding: 0 13px;
+    }
+    .send-btn.stop-mode:hover {
+      background-color: var(--danger);
+      color: #111214;
+    }
+
+    /* Dark Glass Custom Modal (Zero Browser Dialogs) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 9, 11, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background-color: #17181C;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      animation: fadeSlideDown 0.2s var(--ease-out-expo);
+    }
+    .modal-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--ivory);
+    }
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--stone);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    /* Shimmer Skeleton */
+    .shimmer-line {
+      height: 11px;
+      border-radius: 6px;
+      margin-bottom: 9px;
+      background: linear-gradient(110deg, #1A1C21 25%, #282B33 50%, #1A1C21 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    @media (max-width: 820px) {
+      .starter-grid, .eval-summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div class="brand-crest">LKY</div>
+      <div class="brand-meta">
+        <div class="brand-name">Lee Kuan Yew</div>
+        <div class="brand-sub">Speeches & Memoirs</div>
+      </div>
+    </div>
+
+    <button class="nav-btn active" id="nav-chat" onclick="switchView('chat')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Dialogue Home</span>
+    </button>
+
+    <button class="nav-btn" id="nav-archives" onclick="switchView('archives')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+      <span>NAS Speech Archives</span>
+    </button>
+
+    <button class="nav-btn" id="nav-eval" onclick="switchView('eval')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+      <span>RAG Evaluation Logs</span>
+    </button>
+
+    <button class="nav-btn new-dialogue-btn" onclick="openNewDialogueCanvas()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      <span>+ New Dialogue</span>
+    </button>
+
+    <div class="sb-divider"></div>
+
+    <div class="sb-sessions-header">
+      <span class="sb-label">SESSIONS</span>
+      <button class="clear-all-btn" id="clear-all-btn" onclick="promptClearAll()">Clear All</button>
+    </div>
+
+    <div class="session-search-wrap">
+      <input type="text" class="session-search-input" id="session-search" placeholder="Filter conversations..." oninput="renderSidebar()" />
+    </div>
+
+    <div class="session-list" id="session-list"></div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="corpus-status">
+        <span class="status-dot"></span>
+        <span id="status-bar-text">Primary Corpus Grounded (98 Passages) · gemini-3.5-flash · Statesman / Speeches</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill-trigger" onclick="toggleDrawer('settings-drawer')">Dialogue Settings</button>
+        <button class="pill-trigger" onclick="toggleDrawer('metrics-drawer')">RAG &amp; Eval Metrics</button>
+
+        <div class="popover-drawer" id="settings-drawer">
+          <div class="drawer-kicker">Model &amp; Persona Controls</div>
+          <div class="field-group">
+            <div class="field-label"><span>Synthesis Model</span></div>
+            <select class="editorial-select" id="model-select" onchange="updateStatusText()">
+              <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span>Persona Register</span></div>
+            <select class="editorial-select" id="tone-select" onchange="updateStatusText()">
+              <option value="Statesman / Speeches">Statesman / Speeches</option>
+              <option value="Memoir / Reflective">Memoir / Reflective</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span>Temperature</span><span id="temp-val">0.3</span></div>
+            <input type="range" class="brass-slider" id="temp-slider" min="0" max="1" step="0.1" value="0.3"
+                   oninput="document.getElementById('temp-val').textContent = this.value" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <div class="field-label"><span>Retrieved Chunks (Top-K)</span><span id="topk-val">3</span></div>
+            <input type="range" class="brass-slider" id="topk-slider" min="1" max="6" step="1" value="3"
+                   oninput="document.getElementById('topk-val').textContent = this.value" />
+          </div>
+        </div>
+
+        <div class="popover-drawer" id="metrics-drawer">
+          <div class="drawer-kicker">Retrieval &amp; Faithfulness Benchmark</div>
+          <div class="metric-row"><span>Source Faithfulness</span><strong id="m-faith">100.0%</strong></div>
+          <div class="metric-row"><span>Persona Authenticity</span><strong id="m-persona">5.0 / 5.0</strong></div>
+          <div class="metric-row"><span>Last Response Latency</span><strong id="m-latency">1.84s</strong></div>
+          <div class="metric-row"><span>Retrieved Citations</span><strong id="m-citations">2 passages</strong></div>
+          <div style="border-top:1px solid rgba(255,255,255,0.08); margin-top:10px; padding-top:10px; font-size:0.73rem; color:#9CA3AF; line-height:1.5;">
+            Indexed Corpus: <strong style="color:#F3F1ED;">98 NAS &amp; Memoir passages</strong><br/>
+            Embedding Model: <span style="color:#C9A86A;">gemini-embedding-001</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEWPORT -->
+    <main class="viewport" id="viewport" onscroll="handleViewportScroll()">
+      <div class="container-narrow" id="main-content"></div>
+    </main>
+
+    <!-- SCROLL TO BOTTOM BUTTON -->
+    <button class="scroll-down-btn" id="scroll-down-btn" onclick="scrollToBottom()" title="Scroll to latest message">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </button>
+
+    <!-- COMPOSER INPUT -->
+    <div class="composer-dock" id="composer-dock">
+      <div class="composer-box">
+        <textarea class="composer-input" id="prompt-input" rows="1" placeholder="Ask Lee Kuan Yew a question..."
+                  oninput="autoGrowInput(this)"
+                  onkeydown="handleInputKeydown(event)"></textarea>
+        <button class="send-btn" id="send-btn" onclick="handleSendOrStop()" disabled title="Send inquiry">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK EDITORIAL CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirm-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-title" id="modal-title">Confirm Action</div>
+      <div class="modal-desc" id="modal-desc">Are you sure you want to proceed?</div>
+      <div class="inline-btn-row">
+        <button class="ghost-btn" onclick="closeModal()">Cancel</button>
+        <button class="brass-solid-btn" id="modal-confirm-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'lky_archival_sessions_v1';
+    const OUT_OF_SCOPE_THRESHOLD = 0.58;
+
+    let activeView = 'chat';
+    let currentSessionId = null; // null = clean Dialogue Home canvas
+    let isGenerating = false;
+    let abortController = null;
+    let evalCache = [];
+    let evalStatsCache = {};
+    let corpusCache = [];
+
+    const DEFAULT_SESSIONS = {
+      'seed-geo': {
+        title: 'Small-State Geopolitics',
+        updatedAt: Date.now(),
+        messages: [
+          {
+            role: 'user',
+            content: 'How can a small nation like Singapore preserve its sovereignty and relevance amid intense rivalry between superpowers?'
+          },
+          {
+            role: 'assistant',
+            content: `First, a small state cannot afford illusions about international relations. The world is governed by the balance of power, not by sentiment or goodwill. When elephants fight, the grass gets trampled—and when elephants make love, the grass gets trampled just the same.\n\nTo survive and retain agency amid rivalry between the United States and China, a small nation must hold firmly to three principles: **remain useful to the global economy, maintain credible deterrence, and never allow yourself to become a vassal of any major power**. Be friends with both superpowers, and keep your own domestic house clean, cohesive, and strong so no external actor finds fissures to exploit.\n\n> "Small states cannot afford illusions about international relations. In Asia, the rise of China is a fundamental shift in the global equilibrium, yet the United States remains indispensable for regional stability. Be friends with both, and keep your own house strong."\n\nSovereignty is never secured by diplomatic rhetoric alone. It rests on economic vitality, social discipline, and the unmistakable reality that interfering with your stability carries a high cost.`,
+            model: 'gemini-3.5-flash',
+            tone: 'Statesman / Speeches',
+            latency: 1.84,
+            sources: [
+              {
+                id: 'MEMOIR-002',
+                title: 'Geopolitics of US-China Relations and Small States',
+                source: "Lee Kuan Yew: The Grand Master's Insights on China, the United States, and the World",
+                year: 2013,
+                similarity_score: 0.8942,
+                content: 'Small states cannot afford illusions about international relations. The world is governed by the balance of power, not sentiment. In Asia, the rise of China is a fundamental shift in the global equilibrium, yet the United States remains indispensable for regional stability. Be friends with both, and keep your own house strong.'
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    function loadSessions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SESSIONS));
+          return { ...DEFAULT_SESSIONS };
+        }
+        return JSON.parse(raw);
+      } catch {
+        return { ...DEFAULT_SESSIONS };
+      }
+    }
+
+    let sessions = loadSessions();
+
+    function saveSessions() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+    }
+
+    function cleanDocPathArtifact(text) {
+      if (!text) return '';
+      return text.replace(/\b\d+\s+lky\d+\\[^\s]+\.doc\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+    }
+
+    function toggleDrawer(id) {
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains('open');
+      document.querySelectorAll('.popover-drawer').forEach(el => el.classList.remove('open'));
+      if (!isOpen) target.classList.add('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.topbar-actions')) {
+        document.querySelectorAll('.popover-drawer').forEach(el => el.classList.remove('open'));
+      }
+    });
+
+    function updateStatusText() {
+      const m = document.getElementById('model-select').value;
+      const t = document.getElementById('tone-select').value;
+      document.getElementById('status-bar-text').innerHTML =
+        `Primary Corpus Grounded (98 Passages) · <span style="color:#F3F1ED;">${m}</span> · ${t}`;
+    }
+
+    function autoGrowInput(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 136) + 'px';
+      if (!isGenerating) {
+        document.getElementById('send-btn').disabled = el.value.trim().length === 0;
+      }
+    }
+
+    function handleInputKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!isGenerating && e.target.value.trim().length > 0) {
+          sendPrompt();
+        }
+      }
+    }
+
+    function setGeneratingState(state) {
+      isGenerating = state;
+      const btn = document.getElementById('send-btn');
+      const input = document.getElementById('prompt-input');
+      if (state) {
+        btn.disabled = false;
+        btn.classList.add('stop-mode');
+        btn.title = 'Stop generating';
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>Stop Generating</span>`;
+      } else {
+        btn.classList.remove('stop-mode');
+        btn.title = 'Send inquiry';
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+        btn.disabled = input.value.trim().length === 0;
+      }
+    }
+
+    function handleSendOrStop() {
+      if (isGenerating) {
+        if (abortController) abortController.abort();
+        setGeneratingState(false);
+        return;
+      }
+      sendPrompt();
+    }
+
+    /* ============================================================
+       SIDEBAR SESSION LIST, SEARCH & DARK GLASS MODALS
+       ============================================================ */
+    function openNewDialogueCanvas() {
+      if (isGenerating && abortController) abortController.abort();
+      setGeneratingState(false);
+      currentSessionId = null;
+      switchView('chat');
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById('session-list');
+      const query = (document.getElementById('session-search')?.value || '').trim().toLowerCase();
+      const entries = Object.entries(sessions).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
+
+      document.getElementById('clear-all-btn').style.display = entries.length > 0 ? 'inline-block' : 'none';
+      list.innerHTML = '';
+
+      const filtered = entries.filter(([, s]) => {
+        if (!query) return true;
+        const inTitle = s.title.toLowerCase().includes(query);
+        const inMsg = (s.messages || []).some(m => m.content.toLowerCase().includes(query));
+        return inTitle || inMsg;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="font-size:0.75rem; color:#6B7280; padding:8px 12px; white-space:nowrap;">No matching sessions</div>`;
+        return;
+      }
+
+      filtered.forEach(([id, s]) => {
+        const row = document.createElement('div');
+        row.className = 'session-item' + (activeView === 'chat' && currentSessionId === id ? ' active' : '');
+        row.id = `session-row-${id}`;
+
+        const openBtn = document.createElement('button');
+        openBtn.className = 'session-open-btn';
+        openBtn.title = s.title;
+        openBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="session-title-text">${escapeHTML(s.title)}</span>
+        `;
+        openBtn.onclick = () => {
+          if (isGenerating && abortController) abortController.abort();
+          setGeneratingState(false);
+          currentSessionId = id;
+          switchView('chat');
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'session-del-btn';
+        delBtn.title = 'Delete conversation';
+        delBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>`;
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          promptDeleteSingleSession(id, s.title);
+        };
+
+        row.appendChild(openBtn);
+        row.appendChild(delBtn);
+        list.appendChild(row);
+      });
+    }
+
+    function openModal(title, desc, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+      document.getElementById('confirm-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('confirm-modal').classList.remove('open');
+    }
+
+    function promptDeleteSingleSession(id, title) {
+      openModal(
+        'Delete Archival Session',
+        `Remove "${title}" permanently from your local conversation history?`,
+        () => {
+          const rowEl = document.getElementById(`session-row-${id}`);
+          if (rowEl) rowEl.classList.add('removing');
+          setTimeout(() => {
+            delete sessions[id];
+            saveSessions();
+            if (currentSessionId === id) {
+              currentSessionId = null;
+            }
+            renderSidebar();
+            renderMain();
+          }, 220);
+        }
+      );
+    }
+
+    function promptClearAll() {
+      openModal(
+        'Clear All Conversation History',
+        'This will permanently remove all saved dialogues from your browser storage.',
+        () => {
+          sessions = {};
+          saveSessions();
+          currentSessionId = null;
+          renderSidebar();
+          renderMain();
+        }
+      );
+    }
+
+    function switchView(view) {
+      activeView = view;
+      document.querySelectorAll('.sidebar .nav-btn').forEach(b => b.classList.remove('active'));
+      const activeNav = document.getElementById('nav-' + view);
+      if (activeNav) activeNav.classList.add('active');
+      document.getElementById('composer-dock').style.display = view === 'chat' ? 'flex' : 'none';
+      renderSidebar();
+      renderMain();
+    }
+
+    function askStarter(question) {
+      const input = document.getElementById('prompt-input');
+      input.value = question;
+      autoGrowInput(input);
+      switchView('chat');
+      sendPrompt();
+    }
+
+    /* ============================================================
+       MAIN VIEWPORT RENDERING (CHAT, ARCHIVES, EVAL)
+       ============================================================ */
+    function renderMain() {
+      const root = document.getElementById('main-content');
+
+      if (activeView === 'archives') {
+        const grouped = {};
+        corpusCache.forEach(doc => {
+          const baseTitle = doc.title.replace(/\s*\(Part\s*\d+\)\s*$/i, '').trim();
+          if (!grouped[baseTitle]) {
+            grouped[baseTitle] = { title: baseTitle, source: doc.source, year: doc.year, topic: doc.topic, chunks: [] };
+          }
+          grouped[baseTitle].chunks.push(doc);
+        });
+
+        const groupsList = Object.values(grouped);
+        let html = `
+          <div style="margin-bottom:18px;">
+            <div class="welcome-kicker">National Archives of Singapore · 98 Indexed Segments</div>
+            <h2 style="font-family:'Playfair Display',serif; font-size:1.85rem; color:var(--ivory);">Indexed Speech &amp; Memoir Archives</h2>
+          </div>`;
+
+        groupsList.forEach((grp) => {
+          const safeTopicPrompt = `Based on your ${grp.year} address "${grp.title}", explain your core principles on ${grp.topic}.`;
+          html += `
+            <details class="archive-doc-card">
+              <summary>
+                <span>${escapeHTML(grp.title)} <span style="color:var(--brass); font-size:0.78rem; margin-left:6px;">(${grp.year})</span></span>
+                <span style="font-size:0.75rem; color:var(--stone);">${grp.chunks.length} segments</span>
+              </summary>
+              <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span style="font-size:0.76rem; color:var(--stone);">${escapeHTML(grp.source)} · Topic: ${escapeHTML(grp.topic)}</span>
+                <button class="ghost-btn" onclick="askStarter(${JSON.stringify(safeTopicPrompt)})">Tanyakan topik ini →</button>
+              </div>
+              ${grp.chunks.map(c => `
+                <div class="archive-chunk">
+                  <div style="font-size:0.71rem; color:var(--brass); margin-bottom:4px;">[${escapeHTML(c.id)}]</div>
+                  ${escapeHTML(cleanDocPathArtifact(c.content))}
+                </div>`).join('')}
+            </details>`;
+        });
+
+        root.innerHTML = html;
+        return;
+      }
+
+      if (activeView === 'eval') {
+        const st = evalStatsCache;
+        let html = `
+          <div style="margin-bottom:18px;">
+            <div class="welcome-kicker">LLM-as-a-Judge Benchmark</div>
+            <h2 style="font-family:'Playfair Display',serif; font-size:1.85rem; color:var(--ivory);">Automated RAG Evaluation Logs</h2>
+          </div>
+          <div class="eval-summary-grid">
+            <div class="eval-kpi-card"><div class="eval-kpi-label">Total Test Cases</div><div class="eval-kpi-val">${st.total_cases || 6}</div></div>
+            <div class="eval-kpi-card"><div class="eval-kpi-label">Avg Groundedness</div><div class="eval-kpi-val">${st.avg_groundedness || 100}%</div></div>
+            <div class="eval-kpi-card"><div class="eval-kpi-label">Avg Latency</div><div class="eval-kpi-val">${st.avg_latency || 10.25}s</div></div>
+            <div class="eval-kpi-card"><div class="eval-kpi-label">Guardrail Pass Rate</div><div class="eval-kpi-val">${st.guardrail_pass_rate || 100}%</div></div>
+          </div>`;
+
+        evalCache.forEach(item => {
+          html += `
+            <div class="msg-card">
+              <div class="msg-top-row">
+                <span class="msg-header">${escapeHTML(item.category)} · Latency ${item.latency_sec}s</span>
+                <span style="font-size:0.75rem; color:var(--brass);">Persona ${item.scores.persona_authenticity}/5 · Groundedness ${item.scores.groundedness}/5</span>
+              </div>
+              <div style="font-weight:600; margin-bottom:10px; color:var(--ivory);">${escapeHTML(item.question)}</div>
+              <div class="msg-body">${marked.parse(item.answer)}</div>
+            </div>`;
+        });
+        root.innerHTML = html;
+        return;
+      }
+
+      // Chat View
+      if (!currentSessionId || !sessions[currentSessionId] || !sessions[currentSessionId].messages.length) {
+        root.innerHTML = `
+          <div class="welcome-wrap">
+            <div class="welcome-kicker">National Archives of Singapore · Primary Corpus</div>
+            <h1 class="welcome-title">Ask Lee Kuan Yew</h1>
+            <p class="welcome-sub">
+              Historical persona dialogue grounded strictly in declassified speeches, parliamentary addresses, and memoirs across geopolitics, governance, and public policy.
+            </p>
+            <div class="starter-grid">
+              <button class="starter-card" onclick="askStarter('How should a small Southeast Asian nation navigate intense rivalry between the United States and China?')">
+                <span class="starter-tag">01 · Geopolitics</span>
+                <span class="starter-text">How does a small nation preserve its sovereignty amid intense rivalry between superpowers?</span>
+              </button>
+              <button class="starter-card" onclick="askStarter('Why did you emphasize home ownership and housing estates like Everton Park and Blair Plain right after independence?')">
+                <span class="starter-tag">02 · Public Housing</span>
+                <span class="starter-text">Why was HDB home ownership the bedrock of Singapore's social and political stability?</span>
+              </button>
+              <button class="starter-card" onclick="askStarter('What happens to a country when leaders compromise on meritocracy or tolerate petty corruption?')">
+                <span class="starter-tag">03 · Governance &amp; Integrity</span>
+                <span class="starter-text">What happens to a nation when leaders compromise on meritocracy for short-term applause?</span>
+              </button>
+              <button class="starter-card" onclick="askStarter('What advice would you give to a young person facing uncertainty and difficult setbacks in life?')">
+                <span class="starter-tag">04 · Personal Resilience</span>
+                <span class="starter-text">What advice would you give young people facing career uncertainty and tough setbacks?</span>
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const msgs = sessions[currentSessionId].messages;
+      root.innerHTML = msgs.map((m, idx) => renderMessageHTML(m, idx, idx === msgs.length - 1)).join('');
+      scrollToBottom();
+    }
+
+    function renderMessageHTML(m, idx, isLast) {
+      if (m.role === 'user') {
+        return `
+          <div class="msg-card user" id="msg-card-${idx}">
+            <div class="msg-top-row">
+              <span class="msg-header">Inquiry</span>
+              <button class="ghost-btn" onclick="startEditMessage(${idx})" title="Edit inquiry">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <span>Edit</span>
+              </button>
+            </div>
+            <div id="msg-content-${idx}" class="msg-body">${marked.parse(m.content)}</div>
+          </div>`;
+      }
+
+      const relevantSources = (m.sources || []).filter(s => (s.similarity_score || 0) >= OUT_OF_SCOPE_THRESHOLD);
+      const citationsHTML = relevantSources.length > 0 ? `
+        <details class="citations-box">
+          <summary>Archival Citations &amp; Primary Sources (${relevantSources.length})</summary>
+          ${relevantSources.map(s => `
+            <div class="citation-item">
+              <strong>[${escapeHTML(s.id)}] ${escapeHTML(s.title)}</strong> — <em>${escapeHTML(s.source)} (${s.year})</em> · Similarity: ${s.similarity_score}<br/>
+              <span style="color:#9CA3AF;">"${escapeHTML(cleanDocPathArtifact(s.content))}"</span>
+            </div>`).join('')}
+        </details>` : '';
+
+      const regenBtnHTML = isLast ? `
+        <button class="ghost-btn" onclick="regenerateLastResponse()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Regenerate</span>
+        </button>` : '';
+
+      return `
+        <div class="msg-card" id="msg-card-${idx}">
+          <div class="msg-top-row">
+            <span class="msg-header">Lee Kuan Yew</span>
+          </div>
+          <div class="msg-meta-top">
+            Model: ${escapeHTML(m.model)} · Register: ${escapeHTML(m.tone)} · Latency: ${m.latency || '0.0'}s
+          </div>
+          <div class="msg-body">${marked.parse(m.content)}</div>
+          ${citationsHTML}
+          <div class="action-bar">
+            <button class="ghost-btn" id="copy-btn-${idx}" onclick="copyAnswerText(${idx}, this)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+            ${regenBtnHTML}
+          </div>
+        </div>`;
+    }
+
+    /* ============================================================
+       INLINE EDIT, COPY & REGENERATE INTERACTIONS
+       ============================================================ */
+    function startEditMessage(idx) {
+      if (isGenerating) return;
+      const msg = sessions[currentSessionId].messages[idx];
+      const container = document.getElementById(`msg-content-${idx}`);
+      container.innerHTML = `
+        <textarea class="edit-textarea" id="edit-box-${idx}">${escapeHTML(msg.content)}</textarea>
+        <div class="inline-btn-row">
+          <button class="ghost-btn" onclick="renderMain()">Cancel</button>
+          <button class="brass-solid-btn" onclick="submitEditedMessage(${idx})">Save &amp; Submit</button>
+        </div>`;
+      const box = document.getElementById(`edit-box-${idx}`);
+      box.focus();
+      box.setSelectionRange(box.value.length, box.value.length);
+    }
+
+    function submitEditedMessage(idx) {
+      const box = document.getElementById(`edit-box-${idx}`);
+      const updatedText = box.value.trim();
+      if (!updatedText) return;
+
+      const sess = sessions[currentSessionId];
+      sess.messages = sess.messages.slice(0, idx);
+      if (idx === 0) {
+        sess.title = updatedText.slice(0, 34) + (updatedText.length > 34 ? '...' : '');
+      }
+      sess.updatedAt = Date.now();
+      saveSessions();
+      renderSidebar();
+      executeRAGStream(updatedText);
+    }
+
+    function copyAnswerText(idx, btnEl) {
+      const rawText = sessions[currentSessionId].messages[idx].content;
+      const cleanPlain = rawText.replace(/[#>*_`]/g, '').trim();
+
+      const markCopied = () => {
+        btnEl.classList.add('copied');
+        btnEl.innerHTML = `<span>Copied ✓</span>`;
+        setTimeout(() => {
+          btnEl.classList.remove('copied');
+          btnEl.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>`;
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(cleanPlain).then(markCopied).catch(() => fallbackCopy(cleanPlain, markCopied));
+      } else {
+        fallbackCopy(cleanPlain, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.focus();
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch (e) {
+        console.error('Copy failed', e);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function regenerateLastResponse() {
+      if (isGenerating || !currentSessionId) return;
+      const sess = sessions[currentSessionId];
+      if (sess.messages.length < 2) return;
+      const lastUserMsg = sess.messages[sess.messages.length - 2].content;
+      sess.messages = sess.messages.slice(0, -2);
+      saveSessions();
+      executeRAGStream(lastUserMsg);
+    }
+
+    /* ============================================================
+       SEND, STREAMING, ERROR RETRY & SCROLL HELPERS
+       ============================================================ */
+    function sendPrompt() {
+      const input = document.getElementById('prompt-input');
+      const query = input.value.trim();
+      if (!query || isGenerating) return;
+
+      input.value = '';
+      input.style.height = 'auto';
+      executeRAGStream(query);
+    }
+
+    async function executeRAGStream(query) {
+      if (!currentSessionId || !sessions[currentSessionId]) {
+        currentSessionId = 'sess-' + Date.now().toString(36);
+        sessions[currentSessionId] = {
+          title: query.slice(0, 34) + (query.length > 34 ? '...' : ''),
+          updatedAt: Date.now(),
+          messages: []
+        };
+      }
+
+      const sess = sessions[currentSessionId];
+      sess.messages.push({ role: 'user', content: query });
+      sess.updatedAt = Date.now();
+      saveSessions();
+      renderSidebar();
+      renderMain();
+
+      const model = document.getElementById('model-select').value;
+      const tone = document.getElementById('tone-select').value;
+      const top_k = document.getElementById('topk-slider').value;
+      const temperature = document.getElementById('temp-slider').value;
+
+      const root = document.getElementById('main-content');
+      const liveCard = document.createElement('div');
+      liveCard.className = 'msg-card';
+      liveCard.innerHTML = `
+        <div class="msg-top-row"><span class="msg-header">Lee Kuan Yew</span></div>
+        <div class="msg-meta-top" id="live-meta-top">Retrieving archival sources · ${escapeHTML(model)} · ${escapeHTML(tone)}</div>
+        <div class="msg-body" id="live-stream-body">
+          <div class="shimmer-line" style="width:92%"></div>
+          <div class="shimmer-line" style="width:84%"></div>
+          <div class="shimmer-line" style="width:76%"></div>
+          <div class="shimmer-line" style="width:58%"></div>
+        </div>`;
+      root.appendChild(liveCard);
+      scrollToBottom();
+
+      setGeneratingState(true);
+      abortController = new AbortController();
+
+      let fullText = '';
+      let sources = [];
+      let latency = 0;
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: abortController.signal,
+          body: JSON.stringify({ query, model, tone, top_k, temperature })
+        });
+
+        if (!response.ok) {
+          const errJson = await response.json().catch(() => ({}));
+          throw new Error(errJson.error || `Server error (${response.status})`);
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        const bodyEl = document.getElementById('live-stream-body');
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const lines = decoder.decode(value, { stream: true }).split('\n');
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            const evt = JSON.parse(line.slice(6));
+            if (evt.type === 'sources') {
+              sources = evt.sources || [];
+            } else if (evt.type === 'token') {
+              fullText += evt.text;
+              bodyEl.innerHTML = marked.parse(fullText);
+              scrollToBottom();
+            } else if (evt.type === 'done') {
+              latency = evt.latency;
+            } else if (evt.type === 'error') {
+              throw new Error(evt.message);
+            }
+          }
+        }
+
+        const validCitations = sources.filter(s => (s.similarity_score || 0) >= OUT_OF_SCOPE_THRESHOLD);
+        document.getElementById('m-latency').textContent = latency + 's';
+        document.getElementById('m-citations').textContent = validCitations.length + ' passages';
+
+        sess.messages.push({
+          role: 'assistant',
+          content: fullText || '_Generation stopped._',
+          sources,
+          latency,
+          model,
+          tone
+        });
+        sess.updatedAt = Date.now();
+        saveSessions();
+        setGeneratingState(false);
+        renderMain();
+
+      } catch (err) {
+        setGeneratingState(false);
+        if (err.name === 'AbortError') {
+          if (fullText.trim()) {
+            sess.messages.push({
+              role: 'assistant',
+              content: fullText + '\n\n*(Stopped by user)*',
+              sources,
+              latency: latency || '—',
+              model,
+              tone
+            });
+            saveSessions();
+          }
+          renderMain();
+          return;
+        }
+
+        let friendlyMsg = err.message || 'Gagal terhubung ke server.';
+        if (friendlyMsg.includes('429') || friendlyMsg.includes('RESOURCE_EXHAUSTED')) {
+          friendlyMsg = 'Kuota permintaan harian (Free Tier) untuk model ini telah mencapai batas. Silakan pilih model lain di menu Dialogue Settings atau tunggu sejenak lalu klik Retry.';
+        }
+
+        const bodyEl = document.getElementById('live-stream-body');
+        if (bodyEl) {
+          bodyEl.innerHTML = `
+            <div class="error-banner">
+              <span>${escapeHTML(friendlyMsg)}</span>
+              <button class="brass-solid-btn" onclick="retryLastQuery()">Retry</button>
+            </div>`;
+        }
+      }
+    }
+
+    function retryLastQuery() {
+      const sess = sessions[currentSessionId];
+      if (!sess || !sess.messages.length) return;
+      const lastMsg = sess.messages[sess.messages.length - 1];
+      if (lastMsg.role === 'user') {
+        sess.messages.pop();
+        executeRAGStream(lastMsg.content);
+      }
+    }
+
+    function handleViewportScroll() {
+      const vp = document.getElementById('viewport');
+      const btn = document.getElementById('scroll-down-btn');
+      const distanceFromBottom = vp.scrollHeight - vp.scrollTop - vp.clientHeight;
+      if (distanceFromBottom > 180) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    }
+
+    function scrollToBottom() {
+      const vp = document.getElementById('viewport');
+      vp.scrollTop = vp.scrollHeight;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    fetch('/api/meta')
+      .then(r => r.json())
+      .then(data => {
+        evalCache = data.eval_records || [];
+        evalStatsCache = data.eval_stats || {};
+        corpusCache = data.corpus || [];
+        if (data.eval_stats) {
+          document.getElementById('m-faith').textContent = data.eval_stats.avg_groundedness + '%';
+          document.getElementById('m-persona').textContent = data.eval_stats.persona + ' / 5.0';
+          document.getElementById('m-latency').textContent = data.eval_stats.avg_latency + 's';
+        }
+      });
+
+    renderSidebar();
+    renderMain();
+  </script>
+</body>
+</html>
