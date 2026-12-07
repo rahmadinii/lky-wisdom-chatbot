@@ -2,6 +2,8 @@
 
 An archival persona chatbot grounded strictly in declassified speeches from the **National Archives of Singapore (NAS)** and Lee Kuan Yew's memoirs. Built with a Flask SSE streaming backend, custom *Editorial Statesman Archive* UI, dense vector retrieval (`gemini-embedding-001`), and an automated LLM-as-a-Judge evaluation suite.
 
+<img width="1867" height="937" alt="image" src="https://github.com/user-attachments/assets/ffa9edee-232f-4310-9700-4f85de87bf39" />
+
 ## Key Features
 - **Grounded Archival Retrieval (RAG):** 98 indexed primary-source segments (1965–2013) retrieved via cosine similarity (`embeddings_cache.json`) with configurable `Top-K`, `Temperature`, and out-of-scope similarity filtering.
 - **Dual Rhetorical Registers:** Switch dynamically between *Statesman / Speeches* and *Memoir / Reflective* modes powered by `gemini-3.5-flash` and `gemini-3.5-flash-lite`.
